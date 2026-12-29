@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caoimhe C Coaching | Online fitness coach for women</title>
+<meta name="description" content="Online fitness coaching for women with Caoimhe. The Rebuild: 12 weeks of training, nutrition guidance and weekly check-ins, built around your goals.">
+<meta name="theme-color" content="#4B0A26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234B0A26'/%3E%3Cpath d='M50 12C53 39 61 47 88 50 61 53 53 61 50 88 47 61 39 53 12 50 39 47 47 39 50 12Z' fill='%23FF5FA6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,100..900&family=Ms+Madi&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<script>document.documentElement.className="js"</script>
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --blush:#F9DFE4;     /* ground */
+  --wine:#4B0A26;      /* display type, dark sections: her burgundy training kit */
+  --pink:#F0438F;      /* script, sparks */
+  --cream:#FFF4EE;     /* type on wine */
+  --disp:"Anton","Archivo",Impact,sans-serif;
+  --text:"Archivo",system-ui,-apple-system,sans-serif;
+  --script:"Ms Madi","Snell Roundhand",cursive;
+  --pad:clamp(18px,3.6vw,60px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --star:path("M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--blush);color:var(--wine);font:400 17px/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,p{margin:0;padding:0}
+:focus-visible{outline:2px solid var(--pink);outline-offset:4px;border-radius:2px}
+::selection{background:var(--pink);color:var(--cream)}
+.cap{font:700 10.5px/1.3 var(--text);font-stretch:114%;letter-spacing:.055em;text-transform:uppercase}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.star{display:inline-block;width:1em;height:1em;fill:var(--pink);flex:none}
+
+/* ---------- HERO ---------- */
+.hero{--u:min(15.87vw,29.4svh);--mx:0;--my:0;position:relative;height:calc(var(--u)*3.4);min-height:430px;overflow:hidden;isolation:isolate}
+.nav,.type,.figwrap,.sigwrap,.meta{left:50%;width:min(100%,calc(var(--u)*6.3));margin-left:calc(min(100%,var(--u)*6.3)/-2)}
+.nav{position:absolute;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*.105) calc(var(--u)*.33) 0}
+.nav a{position:relative;text-decoration:none;padding:7px 0}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--pink);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.nav .book{background:var(--wine);color:var(--cream);padding:10px 16px;border-radius:99px;transition:background .25s}
+.nav .book::after{display:none}
+.nav .book:hover{background:#7A1440}
+
+.type,.figwrap,.sigwrap{position:absolute;top:0;bottom:0;will-change:transform}
+.type{z-index:1;transform:translate3d(calc(var(--mx)*-7px),calc(var(--my)*-4px),0)}
+.figwrap{z-index:3;transform:translate3d(calc(var(--mx)*9px),calc(var(--my)*5px),0);pointer-events:none}
+.sigwrap{z-index:4;transform:translate3d(calc(var(--mx)*18px),calc(var(--my)*9px),0);pointer-events:none}
+/* the light behind her */
+.glow{position:absolute;left:50%;top:calc(var(--u)*1.15);width:calc(var(--u)*4.4);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.7) 22%,rgba(255,255,255,0) 66%);z-index:0}
+
+.w{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));height:calc(var(--h)*var(--u));
+  font:400 calc(var(--h)*var(--u)/(.86*var(--sy)))/.86 var(--disp);text-transform:uppercase;white-space:nowrap;
+  padding:.03em .02em;margin:-.03em -.02em;box-sizing:content-box}
+.w.r{left:auto;right:calc(var(--x)*var(--u))}
+.w>i{display:block;font-style:normal;transform:scaleY(var(--sy));transform-origin:50% 0}
+.w1,.w2{--x:.33;--y:.46;--h:1.12;--sy:1.3}
+.w3,.w4{--x:.33;--y:1.7;--h:.94;--sy:1.36}
+.m{display:none}
+
+.fig{position:absolute;bottom:calc(var(--u)*-.3);left:50%;height:calc(var(--u)*3.3);width:auto;max-width:none;aspect-ratio:960/2085;transform:translateX(-50%)}
+.sig{position:absolute;left:50%;top:calc(var(--u)*2.06);font:400 calc(var(--u)*1.02)/1 var(--script);color:var(--pink);-webkit-text-stroke:.008em var(--pink);white-space:nowrap;transform:translateX(-50%) rotate(-9deg);padding:.2em .1em}
+
+.meta{position:absolute;top:0;bottom:0;z-index:5;pointer-events:none}
+.hero .cap{font-size:clamp(9px,calc(var(--u)*.046),12.5px)}
+.meta>*{position:absolute;pointer-events:auto}
+.lede{right:calc(var(--u)*.33);bottom:calc(var(--u)*.22);width:calc(var(--u)*1.38)}
+.lede .star{display:block;font-size:1.5em;margin-bottom:9px}
+.tags{left:calc(var(--u)*.33);bottom:calc(var(--u)*.22)}
+
+/* ---------- opening ----------
+   dark, one small spark breathes > it catches > the light opens the page > the words land > she signs. once. */
+.shut,.menu,.burger{display:none}
+@property --r{syntax:"<percentage>";inherits:false;initial-value:-30%}
+@media (prefers-reduced-motion:no-preference){
+  .js .shut{display:block;position:fixed;inset:0;z-index:60;pointer-events:none;background:radial-gradient(circle at 50% 50%,#7A1440 0,var(--wine) 45%,#2C0416 100%);
+    -webkit-mask:radial-gradient(circle farthest-corner,transparent var(--r),#000 calc(var(--r) + 28%));mask:radial-gradient(circle farthest-corner,transparent var(--r),#000 calc(var(--r) + 28%))}
+  .spark{position:fixed;left:50%;top:50%;width:84px;height:84px;margin:-42px;z-index:61;pointer-events:none;fill:#FF7DB6;filter:drop-shadow(0 0 14px #FF5FA6) drop-shadow(0 0 40px #F0438F);animation:breathe 1s ease-in-out infinite alternate}
+  @keyframes breathe{from{scale:.42;opacity:.7}to{scale:.6;opacity:1}}
+  .js .w>i,.js .m>i{opacity:0}
+  .js .fig{scale:1.14;transform-origin:50% 40%}
+  .js .sig{clip-path:inset(-30% 104% -30% -4%)}
+  .js .meta>*,.js .nav{opacity:0}
+  .js .glow{opacity:0}
+
+  .js.go .spark{animation:catch .95s cubic-bezier(.5,0,.3,1) both}
+  @keyframes catch{0%{scale:.55;rotate:0deg;opacity:1}28%{scale:.3;rotate:-12deg}62%{scale:3.6;rotate:45deg;opacity:1;fill:#fff}100%{scale:7;rotate:70deg;opacity:0;fill:#fff}}
+  .js.go .shut{animation:open 1s cubic-bezier(.6,0,.25,1) .38s both,gone 0s 1.42s forwards}
+  @keyframes open{from{--r:-30%}to{--r:100%}}
+  @keyframes gone{to{visibility:hidden}}
+  .js.go .glow{animation:bloom 1.5s ease-out .6s both}
+  @keyframes bloom{0%{opacity:0;scale:.4}45%{opacity:1;scale:1.35}100%{opacity:1;scale:1}}
+  .js.go .fig{animation:step 1.25s var(--ease) .55s forwards}
+  @keyframes step{to{scale:1}}
+  .js.go .w>i,.js.go .m>i{animation:land .7s cubic-bezier(.16,.9,.3,1) both}
+  .js.go .w1>i,.js.go .m1>i{--from:-40%;animation-delay:.82s}
+  .js.go .w2>i{--from:40%;animation-delay:.94s}
+  .js.go .w3>i{--from:-40%;animation-delay:1.06s}
+  .js.go .w4>i,.js.go .m2>i{--from:40%;animation-delay:1.18s}
+  @keyframes land{from{opacity:0;translate:var(--from) 0}55%{opacity:1}to{opacity:1;translate:0 0}}
+  .js.go .sig{animation:sign 1.1s cubic-bezier(.55,.1,.3,1) 1.6s forwards}
+  @keyframes sign{to{clip-path:inset(-30% -4% -30% -4%)}}
+  .js.go .meta>*,.js.go .nav{animation:show .6s ease 1.5s forwards}
+  @keyframes show{to{opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){.spark{display:none}}
+html:not(.js) .spark{display:none}
+
+/* ---------- what it is, in one line ---------- */
+.band{background:var(--wine);color:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:14px;padding:clamp(14px,1.9vw,30px) var(--pad);font:400 clamp(20px,3.3vw,56px)/1 var(--disp);text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.band .star{font-size:.62em}
+
+/* ---------- posters ---------- */
+.poster,.say{--u:min(15.87vw,29.4svh);position:relative;overflow:hidden}
+.poster{height:calc(var(--u)*3.35)}
+.box{position:absolute;inset:0 auto 0 50%;width:min(100%,calc(var(--u)*6.3));translate:-50% 0}
+.pw{position:absolute;font:400 calc(var(--f)*var(--u))/.86 var(--disp);height:calc(var(--f)*var(--u)*.86*var(--sy));text-transform:uppercase;white-space:nowrap}
+.pw>i{display:block;font-style:normal;transform:scaleY(var(--sy));transform-origin:0 0}
+.pa{left:calc(var(--u)*.33);top:calc(var(--u)*.24)}
+.pb{right:calc(var(--u)*.33);bottom:calc(var(--u)*.24)}
+.cut{position:absolute;bottom:calc(var(--u)*.24);left:calc(50% + var(--cx,0)*var(--u));height:calc(var(--u)*2.87);width:auto;max-width:none;transform:translateX(-50%)}
+.ps{position:absolute;left:calc(50% + var(--cx,0)*var(--u));top:calc(var(--u)*1.8);font:400 calc(var(--u)*.86)/1 var(--script);color:#FF86BC;-webkit-text-stroke:.008em #FF86BC;white-space:nowrap;transform:translateX(-50%) rotate(-10deg);padding:.2em .1em}
+.say1{position:absolute;font:500 clamp(15px,calc(var(--u)*.095),22px)/1.35 var(--text);text-wrap:balance;left:calc(var(--u)*.33);bottom:calc(var(--u)*.24);width:calc(var(--u)*1.35)}
+
+.pair{display:flex;gap:.7vw}
+.pair img{flex:1 1 0;min-width:0;width:0;height:auto;aspect-ratio:4/5}
+
+/* cut out, standing on the page */
+.free .cut{height:calc(var(--u)*3.02);bottom:calc(var(--u)*.17)}
+.free .ps{font-size:calc(var(--u)*.74);left:calc(50% + (var(--cx) - .06)*var(--u));color:var(--pink);-webkit-text-stroke-color:var(--pink)}
+
+/* about */
+.about .cut{left:0;bottom:0;height:calc(var(--u)*3.35);transform:none;background:radial-gradient(circle at 50% 38%,#FFF0F6 0,#FFBFDB 38%,#F77FB4 100%)}
+.about .pa{left:auto;right:calc(var(--u)*.33);top:calc(var(--u)*.36)}
+.about .ps{left:63%;top:calc(var(--u)*1.36);font-size:calc(var(--u)*1.12);color:var(--pink);-webkit-text-stroke-color:var(--pink)}
+.line{position:absolute;right:calc(var(--u)*.33);bottom:calc(var(--u)*.3);width:calc(var(--u)*2.45);font:500 clamp(16px,calc(var(--u)*.112),27px)/1.34 var(--text);text-wrap:balance}
+
+/* goals: a lit photograph that changes with the line you point at */
+.say{height:calc(var(--u)*3.62);background:radial-gradient(circle at 50% 46%,#FFF0F6 0,#FFBFDB 17%,#FF82B8 45%,#F0438F 100%)}
+.say .box{z-index:1;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.12);padding:0 calc(var(--u)*.33)}
+.say a{--f:.56;--sy:1.84;display:flex;justify-content:space-between;height:calc(var(--f)*var(--u)*.86*var(--sy));font:400 calc(var(--f)*var(--u))/.86 var(--disp);text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:opacity .3s}
+.say a>i{font-style:normal;transform:scaleY(var(--sy));transform-origin:0 0}
+@media(hover:hover){.say .box:has(a:hover) a:not(:hover){opacity:.28}}
+.say .box:has(a:focus-visible) a:not(:focus-visible){opacity:.28}
+.say :focus-visible{outline-color:var(--wine)}
+.lit{position:absolute;left:50%;top:0;height:100%;aspect-ratio:800/1400;translate:-50% 0;pointer-events:none;box-shadow:0 0 calc(var(--u)*.55) rgba(255,255,255,.75)}
+.lit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.lit img:first-child{opacity:1}
+.say:has(.s2:hover,.s2:focus-visible) .p1,.say:has(.s3:hover,.s3:focus-visible) .p2{opacity:1}
+.say .ps{left:50%;z-index:2;font-size:calc(var(--u)*.58);top:calc(var(--u)*2.72);color:var(--cream);-webkit-text-stroke-color:var(--cream);pointer-events:none}
+
+/* closing: lights down, pink light behind her */
+.cta{--u:min(15.87vw,29.4svh);--night:#040103;position:relative;height:calc(var(--u)*3.06 + 102px);background:var(--night);overflow:hidden;isolation:isolate}
+.ring{position:absolute;left:50%;top:calc(var(--u)*.02);height:calc(var(--u)*3.7);width:auto;max-width:none;aspect-ratio:1100/1750;translate:-50% 0;
+  -webkit-mask:linear-gradient(#000 60%,transparent 92%);mask:linear-gradient(#000 60%,transparent 92%)}
+.flood{position:absolute;left:50%;top:calc(var(--u)*1.05);width:calc(var(--u)*7);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,120,180,.95) 0,rgba(240,67,143,.8) 11%,rgba(190,30,100,.42) 27%,rgba(120,10,60,.16) 47%,transparent 68%)}
+.cw{position:absolute;font:400 calc(var(--f)*var(--u))/.86 var(--disp);height:calc(var(--f)*var(--u)*.86*var(--sy));text-transform:uppercase;white-space:nowrap;color:#FF86BC}
+.cw>i{display:block;font-style:normal;transform:scaleY(var(--sy));transform-origin:0 0}
+.c1,.c2{--f:1.1;--sy:1.25;top:calc(var(--u)*.24)}
+.c1{left:calc(var(--u)*.33)}.c2{right:calc(var(--u)*.33)}
+.c3{--f:1.765;--sy:.966;left:calc(var(--u)*.33);top:calc(var(--u)*1.55)}
+.btn{position:absolute;left:50%;bottom:25px;translate:-50% 0;white-space:nowrap;text-decoration:none;padding:18px 34px;border-radius:99px;background:var(--cream);color:var(--wine);font-size:13px;box-shadow:0 0 44px rgba(255,95,166,.6);transition:background .25s,box-shadow .25s}
+.btn:hover{background:#FF86BC;box-shadow:0 0 80px rgba(255,95,166,1)}
+.end{background:#040103;color:var(--cream);display:flex;justify-content:space-between;gap:16px 30px;flex-wrap:wrap;padding:26px var(--pad)}
+.end a{text-decoration:none;border-bottom:2px solid var(--pink);padding-bottom:3px}
+
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .poster,.say{view-timeline:--p block}
+  .pa>i,.pb>i{animation:corner linear both;animation-timeline:--p;animation-range:entry 15% entry 95%}
+  .pa>i{--from:-34%}.pb>i,.about .pa>i{--from:34%}
+  @keyframes corner{from{translate:var(--from) 0}to{translate:0 0}}
+  .ps{animation:write linear both;animation-timeline:--p;animation-range:entry 60% entry 105%}
+  @keyframes write{from{clip-path:inset(-30% 104% -30% -4%)}to{clip-path:inset(-30% -4% -30% -4%)}}
+  .cta{view-timeline:--c block}
+  .flood{animation:flood linear both;animation-timeline:--c;animation-range:entry 35% entry 100%}
+  @keyframes flood{from{opacity:0;scale:.25}to{opacity:1;scale:1}}
+  .ring{animation:arrive linear both;animation-timeline:--c;animation-range:entry 0% entry 100%}
+  @keyframes arrive{from{scale:1.18}to{scale:1}}
+}}
+
+/* ---------- phone ---------- */
+@media (max-width:760px){
+  :root{--pad:4.8vw}
+  html{scroll-padding-top:56px}
+  .cap,.hero .cap{font-size:12px}
+  .nav{position:fixed;left:0;top:0;width:100%;margin:0;height:56px;padding:0 calc(var(--pad) - 10px) 0 var(--pad);gap:6px;background:var(--blush);transition:translate .35s var(--ease)}
+  .nav.away{translate:0 -101%}
+  .nav a:not(.brand):not(.book){display:none}
+  .nav a{white-space:nowrap}
+  .nav .brand{margin-right:auto;font-size:11.5px;letter-spacing:.03em}
+  .nav .book{padding:11px 16px}
+  .js .burger{display:grid;place-content:center;gap:7px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+  .burger i{width:24px;height:3px;background:var(--wine)}
+  .js .menu{display:flex;flex-direction:column;justify-content:center;gap:1.2vh;position:fixed;inset:0;z-index:40;padding:64px var(--pad) 22vw;background:var(--wine);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .5s cubic-bezier(.8,0,.16,1),visibility 0s .5s}
+  .js .menu.open{clip-path:inset(0);visibility:visible;transition:clip-path .5s cubic-bezier(.8,0,.16,1)}
+  .menu a{font:400 min(19vw,11.5vh)/1.02 var(--disp);text-transform:uppercase;text-decoration:none;color:var(--cream)}
+  .menu a:active{color:var(--pink)}
+  .menu .close{position:absolute;right:calc(var(--pad) - 10px);top:6px;width:44px;height:44px;border:0;background:none;cursor:pointer}
+  .close i{position:absolute;left:10px;top:20px;width:24px;height:3px;background:var(--cream);rotate:45deg}.close i+i{rotate:-45deg}
+  .msig{position:absolute;right:var(--pad);bottom:5vw;font:400 22vw/1 var(--script);color:var(--pink);rotate:-8deg}
+
+  /* hero: the whole line fills the width, she stands in front of it */
+  .hero{--fw:100vw;--ft:75vw;z-index:5;height:auto;min-height:0;overflow:clip}
+  .type,.figwrap,.sigwrap,.meta{left:0;width:100%;margin-left:0}
+  .stage{position:relative;height:calc(var(--ft) + var(--fw)*1.215);overflow:hidden}
+  .w{display:none}
+  .m{display:block;position:absolute;left:4.8vw;font:400 var(--pf)/.86 var(--disp);height:calc(var(--pf)*.86*var(--sy));text-transform:uppercase;white-space:nowrap}
+  .m>i{display:block;font-style:normal;transform:scaleY(var(--sy));transform-origin:0 0}
+  .m1{--pf:24vw;--sy:1.42;top:17.5vw}
+  .m2{--pf:19vw;--sy:1.7;top:50vw}
+  .fig{left:11vw;top:var(--ft);bottom:auto;width:78vw;height:auto;transform:none}
+  .glow{top:120vw;width:150vw}
+  .sig{left:48.5%;top:calc(var(--ft) + var(--fw)*.83);font-size:30.5vw;-webkit-text-stroke:.012em var(--pink)}
+  .meta{position:relative;top:auto;bottom:auto;display:grid;gap:7vw;padding:8vw var(--pad) 10vw;background:var(--wine);color:var(--cream)}
+  .meta>*{position:static}
+  .hero .meta .lede{width:auto;font:500 21px/1.35 var(--text);letter-spacing:0;text-transform:none;text-wrap:balance}
+  .tags{order:2}
+  .band{display:none}
+
+  .poster{height:var(--h)}
+  .box{width:100%}
+  .pw,.about .pa{left:4.8vw;right:auto;bottom:auto;font-size:var(--pf);height:calc(var(--pf)*.86*var(--sy))}
+  .pa,.about .pa{--sy:var(--s1)!important;top:15vw}
+  .pb{--sy:var(--s2)!important;top:61vw}
+  .cut,.about .cut{left:50%;transform:translateX(-50%);bottom:auto;top:var(--ct);height:auto;width:80vw}
+  .free .ps{left:50%;font-size:27vw}
+  .free .cut{width:58vw;height:auto;bottom:auto}
+  .free .say1{top:calc(var(--ct) + 158vw)}
+  .ps{left:50%;top:var(--st);font-size:27vw;-webkit-text-stroke-width:.014em}
+  .say1{left:4.8vw;bottom:auto;top:calc(var(--ct) + 128vw);width:84vw;font-size:21px}
+  .about .ps{left:49%;top:156vw;font-size:30.5vw}
+  .line{left:4.8vw;right:auto;bottom:auto;top:204vw;width:88vw;font-size:21px}
+  .pair{flex-direction:column;gap:2vw}
+  .pair img{width:100%;flex:none}
+
+  .say{height:auto;padding:20vw 0 0;background:radial-gradient(circle at 50% 66%,#FFF0F6 0,#FFBFDB 22%,#FF82B8 52%,#F0438F 100%)}
+  .say .box{position:static;translate:none;gap:6vw;padding:0 4.8vw}
+  .say a{height:calc(var(--pf)*.86*var(--sy));font-size:var(--pf);--sy:1.6}
+  .lit{position:relative;top:auto;height:auto;width:76vw;margin-top:13vw;box-shadow:0 0 22vw rgba(255,255,255,.8)}
+  .say .ps{top:auto;bottom:14vw;font-size:19.5vw}
+
+  .cta{height:216vw}
+  .ring{top:6vw;width:112vw;height:auto}
+  .flood{top:62vw;width:230vw}
+  .cw{font-size:var(--pf);height:calc(var(--pf)*.86*var(--sy))}
+  .c1,.c2{--pf:31.4vw;--sy:1.37;top:104vw}
+  .c1{left:4.8vw}.c2{right:4.8vw}
+  .c3{--pf:28.2vw;--sy:1.475;left:4.8vw;top:145vw}
+  .btn{left:4.8vw;right:4.8vw;bottom:9vw;translate:none;text-align:center;font-size:14px;padding:22px}
+  .end{flex-direction:column;align-items:flex-start;padding-block:9vw}
+
+  @supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){
+    .type{animation:sink linear both;animation-timeline:scroll(root);animation-range:0 180vw}
+    .sigwrap{animation:lift linear both;animation-timeline:scroll(root);animation-range:0 180vw}
+    @keyframes sink{to{translate:0 22vw}}
+    @keyframes lift{to{translate:0 -18vw}}
+  }}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="st" viewBox="0 0 100 100"><path d="M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z"/></symbol></svg>
+
+<!-- opening -->
+<div class="shut" aria-hidden="true"></div>
+<svg class="spark" aria-hidden="true"><use href="#st"/></svg>
+
+<nav class="menu" id="menu" aria-label="Menu" inert>
+  <button class="close" type="button" aria-label="Close menu"><i></i><i></i></button>
+  <a href="#rebuild">The Rebuild</a><a href="#about">About</a><a href="#goals">Goals</a><a href="#start">Start</a>
+  <span class="msig" aria-hidden="true">Caoimhe</span>
+</nav>
+
+<main>
+<section class="hero" id="top">
+  <div class="stage">
+    <header class="nav cap">
+      <a class="brand" href="#top">Caoimhe C Coaching</a>
+      <a href="#rebuild">The Rebuild</a>
+      <a href="#about">About</a>
+      <a href="#goals">Goals</a>
+      <a class="book" href="https://wa.me/34612281474?text=Hi%20Caoimhe%21%20%F0%9F%98%8A%20I%E2%80%99m%20interested%20in%20finding%20out%20more%20about%20your%20online%20coaching%20and%20what%E2%80%99s%20included.%20Could%20you%20send%20me%20some%20more%20information%3F%20%F0%9F%98%8A" target="_blank" rel="noopener">Start now</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    </header>
+    <i class="glow" aria-hidden="true"></i>
+    <h1 class="type" aria-label="Find your spark again">
+      <span class="w w1" aria-hidden="true"><i>Find</i></span>
+      <span class="w w2 r" aria-hidden="true"><i>Your</i></span>
+      <span class="w w3" aria-hidden="true"><i>Spark</i></span>
+      <span class="w w4 r" aria-hidden="true"><i>Again</i></span>
+      <span class="m m1" aria-hidden="true"><i>Find your</i></span>
+      <span class="m m2" aria-hidden="true"><i>Spark again</i></span>
+    </h1>
+    <div class="figwrap"><img class="fig" src="img/hero.webp" width="960" height="2085" alt="Caoimhe smiling over her shoulder" fetchpriority="high"></div>
+    <div class="sigwrap" aria-hidden="true"><span class="sig">Caoimhe</span></div>
+  </div>
+  <div class="meta cap">
+    <p class="tags">Online fitness coach<br>for women</p>
+    <p class="lede"><svg class="star" aria-hidden="true"><use href="#st"/></svg>Build your body and your confidence, with a coach beside you the whole way.</p>
+  </div>
+</section>
+
+<div class="band"><span>Train</span><svg class="star" aria-hidden="true"><use href="#st"/></svg><span>Eat well</span><svg class="star" aria-hidden="true"><use href="#st"/></svg><span>Check in</span><svg class="star" aria-hidden="true"><use href="#st"/></svg><span>Feel like you</span></div>
+
+<section class="poster free" id="rebuild" style="--h:292vw;--st:196vw;--ct:104vw;--cx:-.5">
+  <div class="box">
+    <h2 aria-label="The Rebuild"><span class="pw pa" aria-hidden="true" style="--f:.92;--sy:1.6;--pf:66vw;--s1:.765"><i>The</i></span><span class="pw pb" aria-hidden="true" style="--f:.78;--sy:1.88;--pf:30.5vw;--s2:1.55"><i>Rebuild</i></span></h2>
+    <img class="cut" src="img/full.webp" width="890" height="2325" alt="Caoimhe from behind, a dumbbell in each hand" loading="lazy" decoding="async">
+    <span class="ps" aria-hidden="true">12 weeks</span>
+    <p class="say1">Twelve weeks of online coaching, with training built around your goals.</p>
+  </div>
+</section>
+<div class="pair"><img src="img/gym.webp" alt="Caoimhe training with dumbbells in the gym" loading="lazy" decoding="async"><img src="img/arrive.webp" alt="Caoimhe arriving at the gym" loading="lazy" decoding="async"></div>
+<section class="poster" style="--h:270vw;--st:184vw;--ct:105vw;--cx:0">
+  <div class="box">
+    <h2 aria-label="Eat well"><span class="pw pa" aria-hidden="true" style="--f:.96;--sy:1.54;--pf:70vw;--s1:.72"><i>Eat</i></span><span class="pw pb" aria-hidden="true" style="--f:.96;--sy:1.54;--pf:47vw;--s2:1.02"><i>Well</i></span></h2>
+    <img class="cut" src="img/eat.webp" width="1024" height="1536" alt="Plate of salmon, potatoes, avocado and salad" loading="lazy" decoding="async">
+    <span class="ps" aria-hidden="true">your way</span>
+    <p class="say1">Nutrition guidance made for you and the food you like.</p>
+  </div>
+</section>
+<section class="poster" style="--h:270vw;--st:184vw;--ct:105vw;--cx:.05">
+  <div class="box">
+    <h2 aria-label="Every week"><span class="pw pa" aria-hidden="true" style="--f:.86;--sy:1.71;--pf:40.8vw;--s1:1.19"><i>Every</i></span><span class="pw pb" aria-hidden="true" style="--f:.86;--sy:1.71;--pf:44.8vw;--s2:1.07"><i>Week</i></span></h2>
+    <img class="cut" src="img/checkin.webp" width="1024" height="1536" alt="Phone, training notebook and lifting straps on a gym bench" loading="lazy" decoding="async">
+    <span class="ps" aria-hidden="true">check in</span>
+    <p class="say1">We go through your progress together, and I’m there in between.</p>
+  </div>
+</section>
+
+<section class="poster about" id="about" style="--h:256vw;--ct:63vw">
+  <img class="cut" src="img/about.webp" width="591" height="830" alt="Caoimhe in a pink hoodie, smiling and talking" loading="lazy" decoding="async">
+  <div class="box">
+    <h2 aria-label="Hi, I'm Caoimhe"><span class="pw pa" aria-hidden="true" style="--f:1.16;--sy:1.42;--pf:37.9vw;--s1:1.25"><i>Hi, I'm</i></span></h2>
+    <span class="ps" aria-hidden="true">Caoimhe</span>
+    <p class="line">I’ve been the girl who constantly picked herself apart. It’s never just about changing your body. It’s about getting your spark back.</p>
+  </div>
+</section>
+
+<section class="say" id="goals">
+  <h2 class="vh">What do you want to work on?</h2>
+  <div class="box">
+    <a class="s1" href="https://wa.me/34612281474?text=Hi%20Caoimhe%21%20%F0%9F%98%8A%20I%E2%80%99m%20interested%20in%20finding%20out%20more%20about%20your%20online%20coaching%20and%20what%E2%80%99s%20included.%20Could%20you%20send%20me%20some%20more%20information%3F%20%F0%9F%98%8A" target="_blank" rel="noopener" aria-label="Build muscle: message Caoimhe on WhatsApp" style="--pf:17vw"><i>Build</i><i>muscle</i></a>
+    <a class="s2" href="https://wa.me/34612281474?text=Hi%20Caoimhe%21%20%F0%9F%98%8A%20I%E2%80%99m%20interested%20in%20finding%20out%20more%20about%20your%20online%20coaching%20and%20what%E2%80%99s%20included.%20Could%20you%20send%20me%20some%20more%20information%3F%20%F0%9F%98%8A" target="_blank" rel="noopener" aria-label="Lose body fat: message Caoimhe on WhatsApp" style="--pf:17vw"><i>Lose</i><i>fat</i></a>
+    <a class="s3" href="https://wa.me/34612281474?text=Hi%20Caoimhe%21%20%F0%9F%98%8A%20I%E2%80%99m%20interested%20in%20finding%20out%20more%20about%20your%20online%20coaching%20and%20what%E2%80%99s%20included.%20Could%20you%20send%20me%20some%20more%20information%3F%20%F0%9F%98%8A" target="_blank" rel="noopener" aria-label="Get fitter: message Caoimhe on WhatsApp" style="--pf:17vw"><i>Get</i><i>fitter</i></a>
+  </div>
+  <div class="lit"><img src="img/studio.webp" alt="" loading="lazy" decoding="async"><img class="p1" src="img/eat.webp" alt="" loading="lazy" decoding="async"><img class="p2" src="img/gym-tall.webp" alt="" loading="lazy" decoding="async"></div>
+  <span class="ps" aria-hidden="true">with Caoimhe</span>
+</section>
+
+<section class="cta" id="start">
+  <i class="flood" aria-hidden="true"></i>
+  <img class="ring" src="img/night.webp" width="1100" height="1750" alt="Caoimhe from behind, looking to the side and smiling" loading="lazy" decoding="async">
+  <div class="box">
+    <h2 aria-label="Time to rebuild"><span class="cw c1" aria-hidden="true"><i>Time</i></span><span class="cw c2" aria-hidden="true"><i>To</i></span><span class="cw c3" aria-hidden="true"><i>Rebuild.</i></span></h2>
+  </div>
+  <a class="btn cap" href="https://wa.me/34612281474?text=Hi%20Caoimhe%21%20%F0%9F%98%8A%20I%E2%80%99m%20interested%20in%20finding%20out%20more%20about%20your%20online%20coaching%20and%20what%E2%80%99s%20included.%20Could%20you%20send%20me%20some%20more%20information%3F%20%F0%9F%98%8A" target="_blank" rel="noopener">Message me on WhatsApp</a>
+</section>
+</main>
+
+<footer class="end cap">
+  <span>Caoimhe C Coaching</span>
+  <a href="https://app.peakcoach.co/enquire/caoimhe" target="_blank" rel="noopener">Enquiry form</a>
+  <a href="https://www.instagram.com/caoimhe_c_coaching/" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://www.tiktok.com/@caoimhe_cunningham15" target="_blank" rel="noopener">TikTok</a>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, hero=document.querySelector('.hero'), fig=hero.querySelector('.fig');
+  // light the spark once the display fonts and the cut-out are ready (or after 2.5s regardless)
+  var go=function(){root.classList.add('go')}, t=setTimeout(go,2500);
+  Promise.all([document.fonts?document.fonts.ready:null, fig.decode?fig.decode().catch(function(){}):null]).then(function(){clearTimeout(t);setTimeout(go,350)});
+
+  var menu=document.getElementById('menu'), burger=document.querySelector('.burger'), nav=document.querySelector('.nav');
+  var toggle=function(open){menu.classList.toggle('open',open);menu.inert=!open;burger.setAttribute('aria-expanded',open);root.style.overflow=open?'hidden':'';(open?menu.querySelector('.close'):burger).focus({preventScroll:true})};
+  burger.addEventListener('click',function(){toggle(true)});
+  menu.addEventListener('click',function(e){if(e.target.closest('a,.close'))toggle(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open'))toggle(false)});
+  var last=0;addEventListener('scroll',function(){var y=scrollY;if(Math.abs(y-last)<6)return;nav.classList.toggle('away',y>last&&y>120);last=y},{passive:true});
+
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var tx=0,ty=0,cx=0,cy=0,raf=0;
+    var tick=function(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;hero.style.setProperty('--mx',cx.toFixed(4));hero.style.setProperty('--my',cy.toFixed(4));
+      raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.002)?requestAnimationFrame(tick):0};
+    hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;if(!raf)raf=requestAnimationFrame(tick)});
+    hero.addEventListener('pointerleave',function(){tx=0;ty=0;if(!raf)raf=requestAnimationFrame(tick)});
+  }
+})();
+</script>
+</body>
+</html>
